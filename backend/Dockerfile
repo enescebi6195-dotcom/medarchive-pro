@@ -2,7 +2,7 @@ FROM python:3.12-slim
 WORKDIR /app
 
 RUN apt-get update && apt-get install -y \
-    gcc libpq-dev curl unzip p7zip-full unar \
+    gcc libpq-dev curl unzip fonts-dejavu-core p7zip-full unar \
     libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 \
     libcups2 libdrm2 libxkbcommon0 libxcomposite1 \
     libxdamage1 libxfixes3 libxrandr2 libgbm1 \
@@ -15,4 +15,4 @@ RUN python -m playwright install chromium --with-deps 2>/dev/null || python -m p
 
 COPY app/ ./app/
 EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
