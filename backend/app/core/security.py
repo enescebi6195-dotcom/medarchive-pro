@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 from typing import Optional
 from jose import JWTError, jwt
 from passlib.context import CryptContext
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 from .config import settings
@@ -46,4 +46,10 @@ async def get_current_user(token: str = Depends(oauth2_scheme), db: Session = De
 async def require_admin(current_user: User = Depends(get_current_user)):
     if current_user.role != "admin":
         raise HTTPException(status_code=403, detail="Admin yetkisi gerekli")
+    return current_user
+
+async def yazma_yetkisi(request: Request, current_user: User = Depends(get_current_user)):
+    """Görüntüleyici (viewer) rolü kayıtları okuyabilir, değiştiremez."""
+    if request.method != "GET" and current_user.role == "viewer":
+        raise HTTPException(status_code=403, detail="Bu işlem için yetkiniz yok")
     return current_user
