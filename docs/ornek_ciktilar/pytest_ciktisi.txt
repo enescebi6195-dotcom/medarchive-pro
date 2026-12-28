@@ -1,0 +1,53 @@
+============================ test session starts =============================
+platform linux -- Python 3.12.3, pytest-8.2.2, pluggy-1.7.0 -- /tmp/w/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/medarchive-pro/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, cov-5.0.0
+collecting ... collected 42 items
+
+tests/test_birim.py::test_parola_ozetlenir_ve_dogrulanir PASSED        [  2%]
+tests/test_birim.py::test_suresi_dolan_token_reddedilir PASSED         [  4%]
+tests/test_birim.py::test_baglanti_cozumleme[https://drive.google.com/file/d/ABC_12-3/view-__gdrive__ABC_12-3] PASSED [  7%]
+tests/test_birim.py::test_baglanti_cozumleme[https://drive.google.com/open?id=XYZ9-__gdrive__XYZ9] PASSED [  9%]
+tests/test_birim.py::test_baglanti_cozumleme[https://we.tl/t-abc-__wetransfer__https://we.tl/t-abc] PASSED [ 11%]
+tests/test_birim.py::test_baglanti_cozumleme[https://www.dropbox.com/s/k/a.zip?dl=0-https://dl.dropboxusercontent.com/s/k/a.zip?dl=1] PASSED [ 14%]
+tests/test_birim.py::test_baglanti_cozumleme[https://ornek.com/a.zip-https://ornek.com/a.zip] PASSED [ 16%]
+tests/test_birim.py::test_baglanti_cozumleme[ftp://ornek.com/a.zip-None] PASSED [ 19%]
+tests/test_birim.py::test_tar_arsivi_hedef_klasor_disina_yazamaz PASSED [ 21%]
+tests/test_entegrasyon.py::test_dogru_parolayla_giris PASSED           [ 23%]
+tests/test_entegrasyon.py::test_hatali_giris_reddedilir[admin-yanlis] PASSED [ 26%]
+tests/test_entegrasyon.py::test_hatali_giris_reddedilir[yok-Test-Parola-1] PASSED [ 28%]
+tests/test_entegrasyon.py::test_hatali_giris_reddedilir[-] PASSED      [ 30%]
+tests/test_entegrasyon.py::test_tokensiz_erisim_reddedilir[/api/patients] PASSED [ 33%]
+tests/test_entegrasyon.py::test_tokensiz_erisim_reddedilir[/api/patients/1] PASSED [ 35%]
+tests/test_entegrasyon.py::test_tokensiz_erisim_reddedilir[/api/patients/1/files] PASSED [ 38%]
+tests/test_entegrasyon.py::test_tokensiz_erisim_reddedilir[/api/users] PASSED [ 40%]
+tests/test_entegrasyon.py::test_tokensiz_erisim_reddedilir[/api/stats] PASSED [ 42%]
+tests/test_entegrasyon.py::test_tokensiz_erisim_reddedilir[/api/templates] PASSED [ 45%]
+tests/test_entegrasyon.py::test_hekim_kullanici_yonetemez PASSED       [ 47%]
+tests/test_entegrasyon.py::test_hasta_kaydi_ve_arama PASSED            [ 50%]
+tests/test_entegrasyon.py::test_soyadsiz_hasta_reddedilir PASSED       [ 52%]
+tests/test_entegrasyon.py::test_baglantidan_indirme_ve_ayristirma PASSED [ 54%]
+tests/test_entegrasyon.py::test_uzantisiz_dicom_taninir PASSED         [ 57%]
+tests/test_entegrasyon.py::test_basarisiz_indirme_tamamlandi_sayilmaz PASSED [ 59%]
+tests/test_entegrasyon.py::test_hasta_dosyasi_girissiz_acilamaz PASSED [ 61%]
+tests/test_entegrasyon.py::test_klasor_disina_cikilamaz PASSED         [ 64%]
+tests/test_entegrasyon.py::test_iki_hekim_ayni_kayda_not_ekler PASSED  [ 66%]
+tests/test_entegrasyon.py::test_epostasiz_iki_kullanici_eklenebilir PASSED [ 69%]
+tests/test_entegrasyon.py::test_kaydi_olan_kullanici_silinince_sunucu_hatasi_olmaz PASSED [ 71%]
+tests/test_entegrasyon.py::test_goruntuleyici_rolu_kayit_degistiremez PASSED [ 73%]
+tests/test_entegrasyon.py::test_gorus_raporu_pdf_olarak_alinir PASSED  [ 76%]
+tests/test_entegrasyon.py::test_istatistikler PASSED                   [ 78%]
+tests/test_siniflandirma.py::test_siniflandir[seri_02-\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00DICM\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00-dicom-None] PASSED [ 80%]
+tests/test_siniflandirma.py::test_siniflandir[goruntu.bin-\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00DICM\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00-dicom-None] PASSED [ 83%]
+tests/test_siniflandirma.py::test_siniflandir[adsiz-%PDF-1.3\n%\x93\x8c\x8b\x9e ReportLab Generated PDF document http://www.reportlab.com\n1 0 obj\n<<\n/F1 2 0 R\n>>\nendobj\n2 0 obj\n<<\n/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font\n>>\nendobj\n3 0 obj\n<<\n/Contents 7 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 6 0 R /Resources <<\n/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]\n>> /Rotate 0 /Trans <<\n\n>> \n  /Type /Page\n>>\nendobj\n4 0 obj\n<<\n/PageMode /UseNone /Pages 6 0 R /Type /Catalog\n>>\nendobj\n5 0 obj\n<<\n/Author (anonymous) /CreationDate (D:20261228125627-03'00') /Creator (ReportLab PDF Library - www.reportlab.com) /Keywords () /ModDate (D:20261228125627-03'00') /Producer (ReportLab PDF Library - www.reportlab.com) \n  /Subject (unspecified) /Title (untitled) /Trapped /False\n>>\nendobj\n6 0 obj\n<<\n/Count 1 /Kids [ 3 0 R ] /Type /Pages\n>>\nendobj\n7 0 obj\n<<\n/Filter [ /ASCII85Decode /FlateDecode ] /Length 112\n>>\nstream\nGapA/3t=M@'L:(&.W1)pH':gsQhV9;[fV0VN2\X7019l^Es71^^5`4DV/-:>k`!$gTfoe1Q2X>D(2jX#8@p=hjbUg#dN7!]mgS%!r&mRlQoYt?~>endstream\nendobj\nxref\n0 8\n0000000000 65535 f \n0000000073 00000 n \n0000000104 00000 n \n0000000211 00000 n \n0000000414 00000 n \n0000000482 00000 n \n0000000778 00000 n \n0000000837 00000 n \ntrailer\n<<\n/ID \n[<c58da82f545dc15f27bd9c59e52e0046><c58da82f545dc15f27bd9c59e52e0046>]\n% ReportLab generated PDF document -- digest (http://www.reportlab.com)\n\n/Info 5 0 R\n/Root 4 0 R\n/Size 8\n>>\nstartxref\n1039\n%%EOF\n-pdf-Laboratuvar] PASSED [ 85%]
+tests/test_siniflandirma.py::test_siniflandir[r.pdf-%PDF-1.3\n%\x93\x8c\x8b\x9e ReportLab Generated PDF document http://www.reportlab.com\n1 0 obj\n<<\n/F1 2 0 R\n>>\nendobj\n2 0 obj\n<<\n/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font\n>>\nendobj\n3 0 obj\n<<\n/Contents 7 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 6 0 R /Resources <<\n/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]\n>> /Rotate 0 /Trans <<\n\n>> \n  /Type /Page\n>>\nendobj\n4 0 obj\n<<\n/PageMode /UseNone /Pages 6 0 R /Type /Catalog\n>>\nendobj\n5 0 obj\n<<\n/Author (anonymous) /CreationDate (D:20261228125627-03'00') /Creator (ReportLab PDF Library - www.reportlab.com) /Keywords () /ModDate (D:20261228125627-03'00') /Producer (ReportLab PDF Library - www.reportlab.com) \n  /Subject (unspecified) /Title (untitled) /Trapped /False\n>>\nendobj\n6 0 obj\n<<\n/Count 1 /Kids [ 3 0 R ] /Type /Pages\n>>\nendobj\n7 0 obj\n<<\n/Filter [ /ASCII85Decode /FlateDecode ] /Length 114\n>>\nstream\nGapA/0a`Fb&-0O1YLl`)1`(i;!NiHa4s5_lL^6<SIkQ](<jRCs,%'L8K$s:C3-7UC\jZib2*l^;G_^JY4Xe<a\^,B;SWM<ddr^jg7&tOJ4L'k\p&~>endstream\nendobj\nxref\n0 8\n0000000000 65535 f \n0000000073 00000 n \n0000000104 00000 n \n0000000211 00000 n \n0000000414 00000 n \n0000000482 00000 n \n0000000778 00000 n \n0000000837 00000 n \ntrailer\n<<\n/ID \n[<d8facdc4a654ced522da7aa17eabc42a><d8facdc4a654ced522da7aa17eabc42a>]\n% ReportLab generated PDF document -- digest (http://www.reportlab.com)\n\n/Info 5 0 R\n/Root 4 0 R\n/Size 8\n>>\nstartxref\n1041\n%%EOF\n-pdf-Radyoloji] PASSED [ 88%]
+tests/test_siniflandirma.py::test_siniflandir[b.pdf-%PDF-1.3\n%\x93\x8c\x8b\x9e ReportLab Generated PDF document http://www.reportlab.com\n1 0 obj\n<<\n/F1 2 0 R\n>>\nendobj\n2 0 obj\n<<\n/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font\n>>\nendobj\n3 0 obj\n<<\n/Contents 7 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 6 0 R /Resources <<\n/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]\n>> /Rotate 0 /Trans <<\n\n>> \n  /Type /Page\n>>\nendobj\n4 0 obj\n<<\n/PageMode /UseNone /Pages 6 0 R /Type /Catalog\n>>\nendobj\n5 0 obj\n<<\n/Author (anonymous) /CreationDate (D:20261228125627-03'00') /Creator (ReportLab PDF Library - www.reportlab.com) /Keywords () /ModDate (D:20261228125627-03'00') /Producer (ReportLab PDF Library - www.reportlab.com) \n  /Subject (unspecified) /Title (untitled) /Trapped /False\n>>\nendobj\n6 0 obj\n<<\n/Count 1 /Kids [ 3 0 R ] /Type /Pages\n>>\nendobj\n7 0 obj\n<<\n/Filter [ /ASCII85Decode /FlateDecode ] /Length 112\n>>\nstream\nGapA/0b-H6&4"Y".=R,*SW-%P$'fOK^ojaU&rHJndJW9X_;UKZZU%FA;%Sd8Uh`#5@aH=_O+cB=H\WMNaSVG#GV&Zr83/E9.s+/EpRug3bEWiY~>endstream\nendobj\nxref\n0 8\n0000000000 65535 f \n0000000073 00000 n \n0000000104 00000 n \n0000000211 00000 n \n0000000414 00000 n \n0000000482 00000 n \n0000000778 00000 n \n0000000837 00000 n \ntrailer\n<<\n/ID \n[<aaa7a28db8b883bf271365ea920c85b1><aaa7a28db8b883bf271365ea920c85b1>]\n% ReportLab generated PDF document -- digest (http://www.reportlab.com)\n\n/Info 5 0 R\n/Root 4 0 R\n/Size 8\n>>\nstartxref\n1039\n%%EOF\n-pdf-S\u0131n\u0131fland\u0131r\u0131lamad\u0131] PASSED [ 90%]
+tests/test_siniflandirma.py::test_siniflandir[bozuk.pdf-%PDF-bozuk-pdf-S\u0131n\u0131fland\u0131r\u0131lamad\u0131] PASSED [ 92%]
+tests/test_siniflandirma.py::test_siniflandir[n.txt-not-diger-None] PASSED [ 95%]
+tests/test_siniflandirma.py::test_siniflandir[bos--diger-None] PASSED  [ 97%]
+tests/test_siniflandirma.py::test_siniflandir[sahte.dcm-DICM-dicom-None] PASSED [100%]
+
+============================ 42 passed in 15.87s =============================
