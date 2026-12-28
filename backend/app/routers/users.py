@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from ..core.database import get_db
 from ..core.security import get_current_user, hash_password, verify_password, require_admin
@@ -16,6 +17,7 @@ async def list_users(db: Session = Depends(get_db), _=Depends(require_admin)):
 async def create_user(data: UserCreate, db: Session = Depends(get_db), _=Depends(require_admin)):
     if db.query(User).filter(User.username == data.username).first():
         raise HTTPException(400, "Bu kullanıcı adı zaten var")
+    data.email = data.email or None  # boş e-posta benzersizlik kısıtına takılmasın
     u = User(**data.model_dump(exclude={"password"}), password=hash_password(data.password))
     db.add(u); db.commit(); db.refresh(u)
     return u
@@ -25,7 +27,7 @@ async def update_user(uid: int, data: UserUpdate, db: Session = Depends(get_db),
     u = db.query(User).filter(User.id == uid).first()
     if not u: raise HTTPException(404, "Kullanıcı bulunamadı")
     for k, v in data.model_dump(exclude_unset=True).items():
-        setattr(u, k, v)
+        setattr(u, k, (v or None) if k == "email" else v)
     db.commit(); db.refresh(u)
     return u
 
@@ -35,7 +37,11 @@ async def delete_user(uid: int, db: Session = Depends(get_db), current_user=Depe
         raise HTTPException(400, "Kendi hesabınızı silemezsiniz")
     u = db.query(User).filter(User.id == uid).first()
     if not u: raise HTTPException(404, "Kullanıcı bulunamadı")
-    db.delete(u); db.commit()
+    try:
+        db.delete(u); db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(409, "Kullanıcıya bağlı kayıtlar var; hesabı silmek yerine pasif yapın")
     return {"ok": True}
 
 @router.post("/change-password")

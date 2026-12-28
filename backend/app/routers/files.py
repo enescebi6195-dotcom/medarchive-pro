@@ -1,48 +1,13 @@
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 from sqlalchemy.orm import Session
-import os, shutil, zipfile, tarfile
+import os, shutil
 from ..core.database import get_db
 from ..core.security import get_current_user
 from ..core.config import settings
 from ..models.models import Patient
+from .download import _extract
 
 router = APIRouter()
-
-
-def extract_archive(fpath: str, dest_dir: str) -> int:
-    """ZIP/RAR/7z/TAR arşivini aç, dosya sayısını döndür."""
-    low = fpath.lower()
-    try:
-        if low.endswith(".zip"):
-            with zipfile.ZipFile(fpath, "r") as zf:
-                count = len(zf.namelist())
-                zf.extractall(dest_dir)
-            os.remove(fpath)
-            return count
-        if low.endswith((".tar.gz", ".tgz", ".tar.bz2", ".tar")):
-            with tarfile.open(fpath, "r:*") as tf:
-                count = len(tf.getnames())
-                tf.extractall(dest_dir)
-            os.remove(fpath)
-            return count
-        if low.endswith(".7z"):
-            import py7zr
-            with py7zr.SevenZipFile(fpath, mode="r") as sz:
-                names = sz.getnames()
-                sz.extractall(dest_dir)
-            os.remove(fpath)
-            return len(names)
-        if low.endswith(".rar"):
-            try:
-                import patoolib
-                patoolib.extract_archive(fpath, outdir=dest_dir)
-                os.remove(fpath)
-                return 1
-            except ImportError:
-                pass
-    except Exception:
-        pass
-    return 0
 
 
 @router.post("/upload/{pid}")
@@ -79,7 +44,7 @@ async def upload_file(
     # Arşiv ise otomatik aç
     fname_lower = safe_name.lower()
     if any(fname_lower.endswith(ext) for ext in [".zip", ".rar", ".7z", ".tar", ".tar.gz", ".tgz"]):
-        count = extract_archive(fpath, dest_dir)
+        count = _extract(fpath, dest_dir, lambda m: None)
         if count > 0:
             return {"ok": True, "extracted": True, "count": count, "filename": safe_name}
 

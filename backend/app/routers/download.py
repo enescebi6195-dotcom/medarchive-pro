@@ -50,7 +50,9 @@ async def _download_task(job_id: str, pid: int, links: list, dest_dir: str):
     def log(msg):
         status["messages"].append(msg)
 
+    basarisiz = 0
     for i, link in enumerate(links, 1):
+        indirildi = False
         log(f"[{i}/{len(links)}] İşleniyor: {link[:60]}...")
         try:
             resolved = _resolve_link(link)
@@ -78,12 +80,15 @@ async def _download_task(job_id: str, pid: int, links: list, dest_dir: str):
                 log(f"  ✅  {fname}")
 
             if fpath and os.path.exists(fpath):
+                indirildi = True
                 extracted = _extract(fpath, dest_dir, log)
                 if extracted:
                     log(f"  📦  Arşiv açıldı ({extracted} dosya)")
 
         except Exception as e:
             log(f"  ❌  Hata: {e}")
+        finally:
+            basarisiz += not indirildi
 
     # DB güncelle
     try:
@@ -91,7 +96,7 @@ async def _download_task(job_id: str, pid: int, links: list, dest_dir: str):
         db2 = SessionLocal()
         p = db2.query(Patient).filter(Patient.id == pid).first()
         if p:
-            p.status = "Tamamlandı"
+            p.status = "Hata" if basarisiz else "Tamamlandı"
             db2.commit()
         db2.close()
     except Exception:
@@ -406,7 +411,7 @@ def _extract(path, dest, log):
             os.remove(path); return count
         if low.endswith((".tar.gz", ".tgz", ".tar.bz2", ".tar")):
             with tarfile.open(path, "r:*") as tf:
-                count = len(tf.getnames()); tf.extractall(dest)
+                count = len(tf.getnames()); tf.extractall(dest, filter="data")
             os.remove(path); return count
         if low.endswith(".7z"):
             import py7zr

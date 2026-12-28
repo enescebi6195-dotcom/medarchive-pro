@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from sqlalchemy.orm import Session
 from sqlalchemy import or_, func, desc
 from typing import Optional, List
@@ -11,6 +11,9 @@ from ..core.security import get_current_user
 from ..core.config import settings
 from ..models.models import User, Patient, ActivityLog, Comment
 from ..schemas.schemas import PatientCreate, PatientUpdate, PatientOut, CommentCreate, CommentOut
+
+from ..services.rapor_pdf import rapor_pdf
+from ..services.siniflandirici import siniflandir
 
 router = APIRouter()
 
@@ -139,6 +142,19 @@ async def save_report(
     return {"ok": True}
 
 
+@router.get("/{pid}/report/pdf")
+async def export_report_pdf(pid: int, db: Session = Depends(get_db),
+                            current_user: User = Depends(get_current_user)):
+    p = db.query(Patient).filter(Patient.id == pid).first()
+    if not p: raise HTTPException(404, "Hasta bulunamadı")
+    if not (p.report or "").strip():
+        raise HTTPException(400, "Kaydedilmiş görüş raporu yok")
+    _log(db, current_user.id, "report_export", "Rapor PDF olarak alındı", pid)
+    db.commit()
+    return Response(rapor_pdf(p), media_type="application/pdf", headers={
+        "Content-Disposition": f'attachment; filename="gorus_raporu_{pid}.pdf"'})
+
+
 @router.post("/{pid}/links")
 async def add_links(
     pid: int, body: dict,
@@ -252,11 +268,13 @@ async def get_files(pid: int, db: Session = Depends(get_db),
             group_key = rel_parts[0] if len(rel_parts) > 1 else (rel_dir or "(kök)")
             if collapse_series_dirs and group_key in top_dirs:
                 group_key = "(indirilen dosyalar)"
+            tur, kategori = siniflandir(fpath)
             info = {
                 "name": f, "path": rel_full, "dir": rel_dir, "group": group_key, "ext": ext,
                 "size": size, "size_mb": round(size / 1024 / 1024, 2),
-                "is_dicom": ext in ("dcm", "dicom", "ima", "dcm30"),
-                "is_pdf":   ext == "pdf",
+                "is_dicom": tur == "dicom",
+                "is_pdf":   tur == "pdf",
+                "category": kategori,
                 "is_image": ext in ("jpg", "jpeg", "png", "gif", "bmp"),
             }
             flat_files.append(info)
