@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { getPatient, updatePatient, saveReport, addLinks, deleteLink, getPatientFiles, getComments, addComment, getTemplates, startDownload, getDownloadStatus, uploadFile, openPatientFile } from '../utils/api';
+import { getPatient, updatePatient, saveReport, getReportPdf, addLinks, deleteLink, getPatientFiles, getComments, addComment, getTemplates, startDownload, getDownloadStatus, uploadFile, openPatientFile } from '../utils/api';
 import toast from 'react-hot-toast';
 import { ArrowLeft, Download, Upload, Send, Save, Edit2, RefreshCw, Trash2, ChevronRight, ChevronDown, Folder, FolderOpen } from 'lucide-react';
 
@@ -132,6 +132,19 @@ export default function PatientDetailPage() {
     setSaving(true);
     try { await saveReport(id,report); toast.success('Rapor kaydedildi'); }
     catch { toast.error('Hata'); }
+    finally { setSaving(false); }
+  };
+
+  const handleReportPdf = async () => {
+    setSaving(true);
+    try {
+      await saveReport(id, report);
+      const url = URL.createObjectURL(await getReportPdf(id));
+      const a = document.createElement('a');
+      a.href = url; a.download = `gorus_raporu_${id}.pdf`; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      toast.success('PDF oluşturuldu');
+    } catch { toast.error('PDF oluşturulamadı'); }
     finally { setSaving(false); }
   };
 
@@ -486,7 +499,7 @@ export default function PatientDetailPage() {
                   <span style={{fontSize:28}}>📄</span>
                   <div style={{flex:1}}>
                     <div style={{fontWeight:500,color:'#58a6ff'}}>{f.name}</div>
-                    <div style={{fontSize:12,color:'#7d8590'}}>{f.size_mb} MB</div>
+                    <div style={{fontSize:12,color:'#7d8590'}}>{f.size_mb} MB · {f.category}</div>
                   </div>
                 </div>
               ))}
@@ -508,6 +521,9 @@ export default function PatientDetailPage() {
             </select>
             <button className="btn-primary" onClick={handleSaveReport} disabled={saving}>
               <Save size={14}/>{saving?'Kaydediliyor...':'Raporu Kaydet'}
+            </button>
+            <button className="btn-secondary" onClick={handleReportPdf} disabled={saving || !report.trim()}>
+              <Download size={14}/> PDF Olarak Al
             </button>
             {patient.report_date && (
               <span style={{fontSize:11,color:'#7d8590'}}>
