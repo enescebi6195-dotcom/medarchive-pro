@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost/api';
+const API_URL = import.meta.env.VITE_API_URL || '/api';
 
 export const api = axios.create({ baseURL: API_URL });
 
@@ -34,6 +34,7 @@ export const createPatient = (d)    => api.post('/patients', d).then(r => r.data
 export const updatePatient = (id,d) => api.put(`/patients/${id}`, d).then(r => r.data);
 export const deletePatient = (id)   => api.delete(`/patients/${id}`).then(r => r.data);
 export const saveReport    = (id,r) => api.put(`/patients/${id}/report`, { report: r }).then(r => r.data);
+export const getReportPdf  = (id)   => api.get(`/patients/${id}/report/pdf`, { responseType: 'blob' }).then(r => r.data);
 export const addLinks      = (id,l) => api.post(`/patients/${id}/links`, { links: l }).then(r => r.data);
 export const deleteLink    = (id,index) => api.delete(`/patients/${id}/links/${index}`).then(r => r.data);
 export const getPatientFiles = (id) => api.get(`/patients/${id}/files`).then(r => r.data);
